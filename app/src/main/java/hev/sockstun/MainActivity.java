@@ -46,6 +46,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 	private EditText edittext_dns_ipv4;
 	private EditText edittext_dns_ipv6;
 	private CheckBox checkbox_udp_in_tcp;
+	private CheckBox checkbox_http_proxy;
 	private CheckBox checkbox_remote_dns;
 	private CheckBox checkbox_global;
 	private CheckBox checkbox_ipv4;
@@ -94,6 +95,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 		checkbox_ipv6 = (CheckBox) findViewById(R.id.ipv6);
 		checkbox_global = (CheckBox) findViewById(R.id.global);
 		checkbox_udp_in_tcp = (CheckBox) findViewById(R.id.udp_in_tcp);
+		checkbox_http_proxy = (CheckBox) findViewById(R.id.http_proxy);
 		checkbox_remote_dns = (CheckBox) findViewById(R.id.remote_dns);
 		button_apps = (Button) findViewById(R.id.apps);
 		button_save = (Button) findViewById(R.id.save);
@@ -114,6 +116,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 			}
 		});
 		checkbox_udp_in_tcp.setOnClickListener(this);
+		checkbox_http_proxy.setOnClickListener(this);
 		checkbox_remote_dns.setOnClickListener(this);
 		checkbox_global.setOnClickListener(this);
 		button_apps.setOnClickListener(this);
@@ -157,7 +160,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 	@Override
 	public void onClick(View view) {
-		if (view == checkbox_global || view == checkbox_remote_dns) {
+		if (view == checkbox_global || view == checkbox_remote_dns || view == checkbox_http_proxy) {
 			savePrefs();
 			updateUI();
 		} else if (view == button_apps) {
@@ -284,6 +287,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 		checkbox_ipv6.setChecked(prefs.getIpv6());
 		checkbox_global.setChecked(prefs.getGlobal());
 		checkbox_udp_in_tcp.setChecked(prefs.getUdpInTcp());
+		checkbox_http_proxy.setChecked(prefs.getHttpProxy());
 		checkbox_remote_dns.setChecked(prefs.getRemoteDns());
 
 		updateControlState();
@@ -291,18 +295,21 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 
 	private void updateControlState() {
 		boolean editable = !prefs.getEnable();
+		/* HTTP CONNECT is TCP only, so the UDP options don't apply */
+		boolean httpProxy = prefs.getHttpProxy();
 		textview_profile_name.setText(prefs.getProfileName());
 		button_profile_prev.setEnabled(editable);
 		button_profile_next.setEnabled(editable);
 		textview_profile_name.setEnabled(editable);
 		til_socks_addr.setEnabled(editable);
-		til_socks_udp_addr.setEnabled(editable);
+		til_socks_udp_addr.setEnabled(editable && !httpProxy);
 		til_socks_port.setEnabled(editable);
 		til_socks_user.setEnabled(editable);
 		til_socks_pass.setEnabled(editable);
 		til_dns_ipv4.setEnabled(editable && !prefs.getRemoteDns());
 		til_dns_ipv6.setEnabled(editable && !prefs.getRemoteDns());
-		checkbox_udp_in_tcp.setEnabled(editable);
+		checkbox_udp_in_tcp.setEnabled(editable && !httpProxy);
+		checkbox_http_proxy.setEnabled(editable);
 		checkbox_remote_dns.setEnabled(editable);
 		checkbox_global.setEnabled(editable);
 		checkbox_ipv4.setEnabled(editable);
@@ -330,6 +337,7 @@ public class MainActivity extends AppCompatActivity implements View.OnClickListe
 		prefs.setIpv6(checkbox_ipv6.isChecked());
 		prefs.setGlobal(checkbox_global.isChecked());
 		prefs.setUdpInTcp(checkbox_udp_in_tcp.isChecked());
+		prefs.setHttpProxy(checkbox_http_proxy.isChecked());
 		prefs.setRemoteDns(checkbox_remote_dns.isChecked());
 	}
 }

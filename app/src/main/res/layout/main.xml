@@ -109,6 +109,12 @@
 				android:inputType="textPassword"
 				android:maxLines="1"/>
 		</com.google.android.material.textfield.TextInputLayout>
+		<CheckBox
+			android:id="@+id/http_proxy"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:layout_marginTop="8dp"
+			android:text="@string/http_proxy"/>
 		<com.google.android.material.textfield.TextInputLayout
 			android:id="@+id/til_dns_ipv4"
 			style="@style/Widget.Material3.TextInputLayout.OutlinedBox"

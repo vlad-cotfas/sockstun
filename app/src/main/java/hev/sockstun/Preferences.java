@@ -28,6 +28,7 @@ public class Preferences
 	public static final String IPV6 = "Ipv6";
 	public static final String GLOBAL = "Global";
 	public static final String UDP_IN_TCP = "UdpInTcp";
+	public static final String HTTP_PROXY = "HttpProxy";
 	public static final String REMOTE_DNS = "RemoteDNS";
 	public static final String APPS = "Apps";
 	public static final String ENABLE = "Enable";
@@ -120,6 +121,7 @@ public class Preferences
 		editor.putBoolean(key(dst, IPV6), prefs.getBoolean(key(src, IPV6), true));
 		editor.putBoolean(key(dst, GLOBAL), prefs.getBoolean(key(src, GLOBAL), false));
 		editor.putBoolean(key(dst, UDP_IN_TCP), prefs.getBoolean(key(src, UDP_IN_TCP), false));
+		editor.putBoolean(key(dst, HTTP_PROXY), prefs.getBoolean(key(src, HTTP_PROXY), false));
 		editor.putBoolean(key(dst, REMOTE_DNS), prefs.getBoolean(key(src, REMOTE_DNS), true));
 		editor.putStringSet(key(dst, APPS), new HashSet<String>(prefs.getStringSet(key(src, APPS), new HashSet<String>())));
 	}
@@ -137,6 +139,7 @@ public class Preferences
 		editor.remove(key(profile, IPV6));
 		editor.remove(key(profile, GLOBAL));
 		editor.remove(key(profile, UDP_IN_TCP));
+		editor.remove(key(profile, HTTP_PROXY));
 		editor.remove(key(profile, REMOTE_DNS));
 		editor.remove(key(profile, APPS));
 	}
@@ -279,6 +282,17 @@ public class Preferences
 	public void setUdpInTcp(boolean enable) {
 		SharedPreferences.Editor editor = prefs.edit();
 		editor.putBoolean(key(UDP_IN_TCP), enable);
+		editor.commit();
+	}
+
+	/* Treat the address/port/user/pass fields as an HTTP proxy (CONNECT) instead of SOCKS5 */
+	public boolean getHttpProxy() {
+		return prefs.getBoolean(key(HTTP_PROXY), false);
+	}
+
+	public void setHttpProxy(boolean enable) {
+		SharedPreferences.Editor editor = prefs.edit();
+		editor.putBoolean(key(HTTP_PROXY), enable);
 		editor.commit();
 	}
 
