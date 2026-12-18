@@ -34,6 +34,9 @@ android {
 			signingConfig signingConfigs.release
 		}
 		debug {
+			// Install side by side with the release app (separate data/profiles)
+			applicationIdSuffix ".dev"
+			versionNameSuffix "-dev"
 			minifyEnabled false
 			signingConfig signingConfigs.release
 		}
